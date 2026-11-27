@@ -236,9 +236,9 @@ function populateFormFields() {
   setVal('client-branch', state.client.branch);
   setVal('client-cnpj', state.client.cnpj);
   setVal('client-city', state.client.city);
-  setVal('client-contact', state.client.contactPerson);
-  setVal('client-phone', state.client.phone);
-  setVal('client-email', state.client.email);
+  setVal('client-contact', state.client.contactPerson || '');
+  setVal('client-phone', state.client.phone || '');
+  setVal('client-email', state.client.email || '');
 
   setVal('prop-main-title', state.proposal.mainTitle || 'PROPOSTA COMERCIAL');
   setVal('client-prefix', state.proposal.clientPrefix || 'Para:');
@@ -888,6 +888,15 @@ function renderProposalDocument() {
           <span>•</span>
           <span>${state.client.city || ''}</span>
         </div>
+        ${(state.client.contactPerson || state.client.phone || state.client.email) ? `
+          <div class="cover-client-details" style="margin-top: 6px; font-size: 0.85rem; color: #94a3b8; flex-wrap: wrap;">
+            ${[
+              state.client.contactPerson ? `A/C: ${state.client.contactPerson}` : '',
+              state.client.phone ? `Tel: ${state.client.phone}` : '',
+              state.client.email ? `E-mail: ${state.client.email}` : ''
+            ].filter(Boolean).join(' &nbsp;•&nbsp; ')}
+          </div>
+        ` : ''}
       </div>
 
       <div class="doc-page-footer">
